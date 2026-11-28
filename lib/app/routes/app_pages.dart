@@ -37,6 +37,8 @@ import 'package:blood_donation/modules/call/views/incoming_call_view.dart';
 import 'package:blood_donation/modules/initial_recharge/bindings/initial_recharge_binding.dart';
 import 'package:blood_donation/modules/initial_recharge/views/initial_recharge_view.dart';
 import 'package:blood_donation/modules/complaint_advice/views/complaint_advice_view.dart';
+import 'package:blood_donation/modules/change_password/bindings/change_password_binding.dart';
+import 'package:blood_donation/modules/change_password/views/change_password_view.dart';
 import 'package:get/get.dart';
 
 /// App page routes and bindings configuration
@@ -261,6 +263,15 @@ class AppPages {
     GetPage(
       name: AppRoutes.complaintAdvice,
       page: () => const ComplaintAdviceView(),
+      transition: Transition.cupertino,
+      transitionDuration: const Duration(milliseconds: 400),
+    ),
+
+    // Change Password Screen
+    GetPage(
+      name: AppRoutes.changePassword,
+      page: () => const ChangePasswordView(),
+      binding: ChangePasswordBinding(),
       transition: Transition.cupertino,
       transitionDuration: const Duration(milliseconds: 400),
     ),

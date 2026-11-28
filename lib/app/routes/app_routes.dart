@@ -29,4 +29,5 @@ class AppRoutes {
   static const String privacyPolicy = '/privacy-policy';
   static const String aboutUs = '/about-us';
   static const String complaintAdvice = '/complaint-advice';
+  static const String changePassword = '/change-password';
 }

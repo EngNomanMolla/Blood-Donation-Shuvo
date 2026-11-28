@@ -434,6 +434,9 @@ class CallController extends GetxController {
         colorText: Colors.white,
         snackPosition: SnackPosition.BOTTOM,
       );
+      Future.delayed(const Duration(seconds: 2), () {
+        endCall();
+      });
     }
   }
 

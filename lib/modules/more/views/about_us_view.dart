@@ -57,7 +57,7 @@ class AboutUsView extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Version 1.0.0',
+              'Version 1.0.2',
               style: TextStyle(
                 fontFamily: 'Poppins',
                 fontSize: 12,

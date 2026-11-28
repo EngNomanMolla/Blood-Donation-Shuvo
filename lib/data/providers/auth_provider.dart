@@ -52,4 +52,105 @@ class AuthProvider {
       }),
     );
   }
+
+  Future<http.Response> register({
+    required String phone,
+    required String password,
+    required String passwordConfirmation,
+    String? fcmToken,
+  }) async {
+    final url = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.register}');
+    return await client.post(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: jsonEncode({
+        'phone': phone,
+        'password': password,
+        'password_confirmation': passwordConfirmation,
+        'fcm_token': fcmToken ?? 'dummy_fcm_token',
+      }),
+    );
+  }
+
+  Future<http.Response> login({
+    required String phone,
+    required String password,
+    String? fcmToken,
+  }) async {
+    final url = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.login}');
+    return await client.post(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: jsonEncode({
+        'phone': phone,
+        'password': password,
+        'fcm_token': fcmToken ?? 'dummy_fcm_token',
+      }),
+    );
+  }
+
+  Future<http.Response> forgotPassword(String phone) async {
+    final url = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.forgotPassword}');
+    return await client.post(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: jsonEncode({
+        'phone': phone,
+      }),
+    );
+  }
+
+  Future<http.Response> resetPassword({
+    required String phone,
+    required String password,
+    required String passwordConfirmation,
+    required String code,
+  }) async {
+    final url = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.resetPassword}');
+    return await client.post(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: jsonEncode({
+        'phone': phone,
+        'password': password,
+        'password_confirmation': passwordConfirmation,
+        'code': code,
+      }),
+    );
+  }
+
+  Future<http.Response> changePassword({
+    required String currentPassword,
+    required String password,
+    required String passwordConfirmation,
+  }) async {
+    final url = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.changePassword}');
+    final storage = Get.find<StorageService>();
+    final token = storage.userToken;
+    return await client.post(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({
+        'current_password': currentPassword,
+        'password': password,
+        'password_confirmation': passwordConfirmation,
+      }),
+    );
+  }
 }

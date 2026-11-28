@@ -1,4 +1,5 @@
 import 'package:blood_donation/app/routes/app_routes.dart';
+import 'package:blood_donation/core/services/callkit_service.dart';
 import 'package:blood_donation/core/services/storage_service.dart';
 import 'package:blood_donation/data/providers/profile_provider.dart';
 import 'package:blood_donation/data/repositories/profile_repository.dart';
@@ -27,6 +28,12 @@ class _SplashViewState extends State<SplashView> {
   void _navigateToNextScreen() {
     Future.delayed(const Duration(seconds: 1), () async {
       if (mounted) {
+        // If an incoming/outgoing call is active, do NOT navigate away!
+        if (CallKitService.isCallActive || Get.currentRoute == AppRoutes.call) {
+          debugPrint("📞 [SPLASH VIEW] Active call detected, skipping splash navigation");
+          return;
+        }
+
         final storage = Get.find<StorageService>();
         if (!storage.hasShownOnboarding) {
           Get.offAllNamed(AppRoutes.onboarding);
