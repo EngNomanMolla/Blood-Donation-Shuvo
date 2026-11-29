@@ -102,7 +102,7 @@ class AuthProvider {
     );
   }
 
-  Future<http.Response> forgotPassword(String phone) async {
+  Future<http.Response> forgotPassword(String phone, {String? type}) async {
     final url = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.forgotPassword}');
     return await client.post(
       url,
@@ -112,6 +112,7 @@ class AuthProvider {
       },
       body: jsonEncode({
         'phone': phone,
+        if (type != null && type.isNotEmpty) 'type': type,
       }),
     );
   }

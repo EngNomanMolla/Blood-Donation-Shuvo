@@ -46,8 +46,8 @@ class AuthRepository {
     );
   }
 
-  Future<http.Response> forgotPassword(String phone) async {
-    return await authProvider.forgotPassword(phone);
+  Future<http.Response> forgotPassword(String phone, {String? type}) async {
+    return await authProvider.forgotPassword(phone, type: type);
   }
 
   Future<http.Response> resetPassword({

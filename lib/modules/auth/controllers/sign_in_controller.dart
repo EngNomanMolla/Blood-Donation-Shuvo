@@ -445,7 +445,7 @@ class SignInController extends GetxController {
 
     isLoading.value = true;
     try {
-      final response = await authRepository.forgotPassword(formattedPhone);
+      final response = await authRepository.forgotPassword(formattedPhone, type: 'register');
       isLoading.value = false;
 
       final isSuccess = response.statusCode >= 200 && response.statusCode < 300;
