@@ -9,15 +9,17 @@ class AuthProvider {
 
   AuthProvider({http.Client? client}) : client = client ?? http.Client();
 
-  Future<http.Response> sendCode(String phone) async {
+  Future<http.Response> sendCode(String phone, {String? type}) async {
     final url = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.sendCode}');
     return await client.post(
       url,
       headers: {
         'Content-Type': 'application/json',
+        'Accept': 'application/json',
       },
       body: jsonEncode({
         'phone': phone,
+        if (type != null && type.isNotEmpty) 'type': type,
       }),
     );
   }
@@ -38,23 +40,26 @@ class AuthProvider {
     );
   }
 
-  Future<http.Response> verifyCode(String phone, String code, {String? fcmToken}) async {
+  Future<http.Response> verifyCode(String phone, String code, {String? fcmToken, String? type}) async {
     final url = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.verifyCode}');
     return await client.post(
       url,
       headers: {
         'Content-Type': 'application/json',
+        'Accept': 'application/json',
       },
       body: jsonEncode({
         'phone': phone,
         'code': code,
-        'fcm_token': fcmToken ?? 'dummy_fcm_token',
+        if (type != null && type.isNotEmpty) 'type': type,
+        if (fcmToken != null) 'fcm_token': fcmToken,
       }),
     );
   }
 
   Future<http.Response> register({
     required String phone,
+    String? registrationToken,
     required String password,
     required String passwordConfirmation,
     String? fcmToken,
@@ -68,6 +73,8 @@ class AuthProvider {
       },
       body: jsonEncode({
         'phone': phone,
+        if (registrationToken != null && registrationToken.isNotEmpty)
+          'registration_token': registrationToken,
         'password': password,
         'password_confirmation': passwordConfirmation,
         'fcm_token': fcmToken ?? 'dummy_fcm_token',

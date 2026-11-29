@@ -37,6 +37,7 @@ class SignInController extends GetxController {
   final regConfirmPasswordController = TextEditingController();
   final isRegPasswordVisible = false.obs;
   final isRegConfirmPasswordVisible = false.obs;
+  final registrationToken = ''.obs;
 
   // --- Forgot Password State & Controllers ---
   final forgotStep = 1.obs; // 1 = Send Code, 2 = Reset Password
@@ -103,6 +104,12 @@ class SignInController extends GetxController {
 
     if (token.isNotEmpty) {
       await storage.setUserToken(token);
+    }
+    final refreshToken = responseData['refresh_token'] ??
+        responseData['data']?['refresh_token'] ??
+        '';
+    if (refreshToken.toString().isNotEmpty) {
+      await storage.setRefreshToken(refreshToken.toString());
     }
     await storage.setUserPhone(formattedPhone);
     if (fcmToken != null && fcmToken.isNotEmpty) {
@@ -273,7 +280,7 @@ class SignInController extends GetxController {
 
     isLoading.value = true;
     try {
-      final response = await authRepository.sendCode(formattedPhone);
+      final response = await authRepository.sendCode(formattedPhone, type: 'register');
       isLoading.value = false;
 
       final isSuccess = response.statusCode >= 200 && response.statusCode < 300;
@@ -318,7 +325,7 @@ class SignInController extends GetxController {
 
     isLoading.value = true;
     try {
-      final response = await authRepository.verifyCode(formattedPhone, code);
+      final response = await authRepository.verifyCode(formattedPhone, code, type: 'register');
       isLoading.value = false;
 
       final isSuccess = response.statusCode >= 200 && response.statusCode < 300;
@@ -330,6 +337,11 @@ class SignInController extends GetxController {
       } catch (_) {}
 
       if (isSuccess) {
+        final regToken = responseData['registration_token']?.toString();
+        if (regToken != null && regToken.isNotEmpty) {
+          registrationToken.value = regToken;
+        }
+
         registerStep.value = 3;
         Get.snackbar('Verified', 'Phone number verified! Now set your password.',
             backgroundColor: const Color(0xFFE53935), colorText: Colors.white);
@@ -367,6 +379,7 @@ class SignInController extends GetxController {
       final fcmToken = await _getFcmToken();
       final response = await authRepository.register(
         phone: formattedPhone,
+        registrationToken: registrationToken.value,
         password: password,
         passwordConfirmation: confirmPassword,
         fcmToken: fcmToken,

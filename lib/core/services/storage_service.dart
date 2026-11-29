@@ -12,6 +12,7 @@ class StorageService extends GetxService {
   static const String _keyHasShownOnboarding = 'has_shown_onboarding';
   static const String _keyIsLoggedIn = 'is_logged_in';
   static const String _keyUserToken = 'user_token';
+  static const String _keyRefreshToken = 'refresh_token';
   static const String _keyIsDonor = 'is_donor';
   static const String _keyIsVolunteer = 'is_volunteer';
   static const String _keyHasRecharged = 'has_recharged';
@@ -38,6 +39,12 @@ class StorageService extends GetxService {
 
   Future<bool> setUserToken(String token) async {
     return await _prefs.setString(_keyUserToken, token);
+  }
+
+  String? get refreshToken => _prefs.getString(_keyRefreshToken);
+
+  Future<bool> setRefreshToken(String token) async {
+    return await _prefs.setString(_keyRefreshToken, token);
   }
 
   String? get fcmToken => _prefs.getString(_keyFcmToken);
@@ -91,6 +98,7 @@ class StorageService extends GetxService {
   Future<void> clearAuth() async {
     await _prefs.remove(_keyIsLoggedIn);
     await _prefs.remove(_keyUserToken);
+    await _prefs.remove(_keyRefreshToken);
     await _prefs.remove(_keyIsDonor);
     await _prefs.remove(_keyIsVolunteer);
     await _prefs.remove(_keyHasRecharged);

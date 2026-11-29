@@ -6,26 +6,28 @@ class AuthRepository {
 
   AuthRepository(this.authProvider);
 
-  Future<http.Response> sendCode(String phone) async {
-    return await authProvider.sendCode(phone);
+  Future<http.Response> sendCode(String phone, {String? type}) async {
+    return await authProvider.sendCode(phone, type: type);
   }
 
   Future<http.Response> volunteerSendCode(String phone) async {
     return await authProvider.volunteerSendCode(phone);
   }
 
-  Future<http.Response> verifyCode(String phone, String code, {String? fcmToken}) async {
-    return await authProvider.verifyCode(phone, code, fcmToken: fcmToken);
+  Future<http.Response> verifyCode(String phone, String code, {String? fcmToken, String? type}) async {
+    return await authProvider.verifyCode(phone, code, fcmToken: fcmToken, type: type);
   }
 
   Future<http.Response> register({
     required String phone,
+    String? registrationToken,
     required String password,
     required String passwordConfirmation,
     String? fcmToken,
   }) async {
     return await authProvider.register(
       phone: phone,
+      registrationToken: registrationToken,
       password: password,
       passwordConfirmation: passwordConfirmation,
       fcmToken: fcmToken,
