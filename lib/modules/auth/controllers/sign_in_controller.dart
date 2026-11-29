@@ -180,6 +180,10 @@ class SignInController extends GetxController {
       if (initialRechargeStatus != null) {
         await storage.setInitialRechargeStatus(initialRechargeStatus);
       }
+      final volunteerPaymentStatus = user['volunteer_payment_status']?.toString();
+      if (volunteerPaymentStatus != null && volunteerPaymentStatus.isNotEmpty) {
+        await storage.setVolunteerPaymentStatus(volunteerPaymentStatus);
+      }
     }
 
     Get.offAllNamed(AppRoutes.home);
